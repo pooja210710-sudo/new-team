@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101827">
+  <meta name="description" content="A local-first AI team workspace. Plan with a manager, then collaborate with specialist agents.">
+  <link rel="icon" href="/public/app-icon.svg" type="image/svg+xml">
+  <link rel="manifest" href="/public/site.webmanifest">
+  <link rel="stylesheet" href="/public/styles.css">
+  <title>Your Team — AI Workforce</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="/" aria-label="Your Team home">
+        <span class="brand-mark">Y</span>
+        <span><strong>Your Team</strong><small>LOCAL AI WORKSPACE</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE</div>
+      <button class="nav-item active" type="button"><span class="nav-icon">▦</span> Team workspace</button>
+      <div class="sidebar-section-head"><span>YOUR AGENTS</span><span class="tiny-count">4</span></div>
+      <div id="sidebar-agents" class="sidebar-agents" aria-live="polite"></div>
+      <div class="sidebar-spacer"></div>
+      <div class="local-card">
+        <div class="local-card-top"><span class="status-dot"></span><strong>Local server</strong></div>
+        <p>Your workspace runs on this computer. Your provider key stays in the server environment.</p>
+        <span class="local-url">127.0.0.1 · PRIVATE</span>
+      </div>
+      <div class="sidebar-footer">YOUR TEAM <span>v0.2 MVP</span></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumbs"><span>Workspace</span><span class="crumb-divider">/</span><strong>Team run</strong></div>
+        <div class="topbar-right">
+          <span id="provider-badge" class="provider-badge pending"><span class="status-dot"></span> Checking provider…</span>
+          <a class="docs-link" href="https://github.com/soraysharma7-stack/your-team-" target="_blank" rel="noreferrer">Repository ↗</a>
+        </div>
+      </header>
+
+      <section class="content-wrap">
+        <div class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> MULTI-AGENT WORKSPACE</div>
+            <h1>Make progress, <span>together.</span></h1>
+            <p class="heading-copy">Give your team a clear objective. The Manager plans the work, specialists contribute, and the Manager brings it together.</p>
+          </div>
+          <div class="heading-mark" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
+        </div>
+
+        <div id="setup-notice" class="setup-notice hidden" role="status">
+          <div class="notice-icon">!</div>
+          <div class="notice-copy"><strong>Connect a model provider to start.</strong><p id="provider-reason">Add your provider settings to the local .env file. Your API key is never sent to the browser.</p><code>cp .env.your-team.example .env</code> <span>then edit AI_API_KEY and AI_MODEL.</span></div>
+        </div>
+
+        <form id="run-form" class="composer-card">
+          <div class="composer-topline"><span class="section-kicker">01 / DEFINE THE OBJECTIVE</span><span class="input-hint">Be specific about the outcome</span></div>
+          <label class="sr-only" for="objective">What should your team work on?</label>
+          <textarea id="objective" maxlength="8000" placeholder="Describe the task, problem, or outcome you want your team to work on…&#10;&#10;Example: Create a launch plan for a small educational video-editing studio, including positioning, a sample workflow, and quality checks." required></textarea>
+          <div class="composer-bottom"><span id="char-count">0 / 8,000</span><span class="privacy-note"><span class="lock-icon">▣</span> Sent only to your configured model provider</span></div>
+
+          <div class="agent-picker">
+            <div class="picker-heading"><div><span class="section-kicker">02 / BUILD YOUR TEAM</span><p>Choose the specialists for this run.</p></div><span class="selection-limit">1–4 specialists</span></div>
+            <div id="agent-picker-grid" class="agent-picker-grid"></div>
+          </div>
+          <div class="composer-actions"><p>Manager planning + specialist work + final synthesis</p><button id="run-button" class="primary-button" type="submit"><span class="button-spark">✳</span><span id="run-button-label">Run team</span><span class="button-arrow">→</span></button></div>
+        </form>
+
+        <section id="run-progress" class="progress-card hidden" aria-live="polite">
+          <div class="spinner"></div><div><strong>Your team is working</strong><p id="progress-message">Manager is preparing the plan…</p></div>
+        </section>
+
+        <section id="result-section" class="result-section hidden" aria-live="polite">
+          <div class="result-heading"><div><span class="section-kicker">03 / TEAM DELIVERABLE</span><h2>Work completed</h2></div><button id="copy-final" class="secondary-button" type="button">Copy final result</button></div>
+          <article class="result-card manager-card"><div class="result-card-head"><span class="avatar manager-avatar">M</span><div><strong>Manager’s plan</strong><small>Objective breakdown</small></div><span class="result-tag">PLAN</span></div><div id="plan-output" class="output-text"></div></article>
+          <div id="contributions" class="contribution-grid"></div>
+          <article class="result-card final-card"><div class="result-card-head"><span class="avatar final-avatar">Y</span><div><strong>Final team synthesis</strong><small>Combined deliverable and next steps</small></div><span class="result-tag success-tag">FINAL</span></div><div id="final-output" class="output-text final-output"></div></article>
+          <p class="result-disclaimer">AI-generated output can be incorrect. Review important decisions and verify facts before relying on them.</p>
+        </section>
+
+        <section class="history-section">
+          <div class="history-heading"><div><span class="section-kicker">RECENT ACTIVITY</span><h2>Previous runs</h2></div><button id="clear-history" class="text-button" type="button">Clear history</button></div>
+          <div id="history-list" class="history-list"><div class="empty-history">Your completed runs will appear here on this browser.</div></div>
+        </section>
+
+        <footer class="page-footer"><span>Your Team · Local-first AI workspace</span><span>No shell, filesystem, or computer-control tools are enabled in this MVP.</span></footer>
+      </section>
+    </main>
+  </div>
+  <div id="toast" role="status" aria-live="polite"></div>
+  <script src="/public/app.js" defer></script>
+</body>
+</html>
